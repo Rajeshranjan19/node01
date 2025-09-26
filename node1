@@ -1,0 +1,91 @@
+const readline = require('readline');
+
+// Create interface for user input
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+// Employee array to store employee objects
+let employees = [];
+
+// Display menu
+function showMenu() {
+  console.log('\nEmployee Management System');
+  console.log('1. Add Employee');
+  console.log('2. List All Employees');
+  console.log('3. Remove Employee by ID');
+  console.log('0. Exit');
+  rl.question('Enter your choice: ', handleChoice);
+}
+
+// Handle user choice
+function handleChoice(choice) {
+  switch (choice.trim()) {
+    case '1':
+      addEmployee();
+      break;
+    case '2':
+      listEmployees();
+      break;
+    case '3':
+      removeEmployee();
+      break;
+    case '0':
+      console.log('Exiting...');
+      rl.close();
+      break;
+    default:
+      console.log('Invalid choice. Please try again.');
+      showMenu();
+  }
+}
+
+// Add new employee
+function addEmployee() {
+  rl.question('Enter Employee ID: ', (id) => {
+    if (employees.find(emp => emp.id === id)) {
+      console.log('Employee with this ID already exists.');
+      return showMenu();
+    }
+    rl.question('Enter Employee Name: ', (name) => {
+      if (!name.trim()) {
+        console.log('Name cannot be empty.');
+        return showMenu();
+      }
+      employees.push({ id, name });
+      console.log('Employee added successfully.');
+      showMenu();
+    });
+  });
+}
+
+// List all employees
+function listEmployees() {
+  if (employees.length === 0) {
+    console.log('No employees found.');
+  } else {
+    console.log('Employee List:');
+    employees.forEach(emp => {
+      console.log(`ID: ${emp.id}, Name: ${emp.name}`);
+    });
+  }
+  showMenu();
+}
+
+// Remove employee by ID
+function removeEmployee() {
+  rl.question('Enter Employee ID to remove: ', (id) => {
+    const index = employees.findIndex(emp => emp.id === id);
+    if (index === -1) {
+      console.log('Employee not found.');
+    } else {
+      employees.splice(index, 1);
+      console.log('Employee removed successfully.');
+    }
+    showMenu();
+  });
+}
+
+// Start the CLI
+showMenu();
